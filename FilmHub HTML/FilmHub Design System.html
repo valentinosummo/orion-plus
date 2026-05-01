@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>FilmHub — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; }
+  button { font-family: inherit; }
+  *::selection { background: #E89547; color: #0A0908; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel">
+  function Header() {
+    return (
+      <div style={{
+        padding: '0 60px 40px', maxWidth: 900,
+      }}>
+        <div style={{
+          fontFamily: "'JetBrains Mono', monospace", fontSize: 11,
+          letterSpacing: 2, textTransform: 'uppercase',
+          color: 'rgba(60,50,40,0.6)', marginBottom: 12,
+        }}>FilmHub · Design System · v0.1 · Apr 2026</div>
+        <div style={{
+          fontFamily: "'Fraunces', serif", fontSize: 64, fontWeight: 400,
+          letterSpacing: -2, lineHeight: 0.95, color: 'rgba(20,18,14,0.9)',
+          marginBottom: 20,
+        }}>Cinema, <span style={{ fontStyle: 'italic' }}>together.</span></div>
+        <div style={{
+          fontSize: 15, lineHeight: 1.55, color: 'rgba(40,30,20,0.72)',
+          maxWidth: 580,
+        }}>
+          A filmmaker-first streaming platform. This system is built around two extremes —
+          deep ink and warm paper — with a single ember accent for everything transactional
+          or editorial. Fraunces carries the editorial weight; Inter Tight handles the UI;
+          JetBrains Mono is our eye-catching metadata voice.
+        </div>
+        <div style={{
+          display: 'flex', gap: 24, marginTop: 24,
+          fontFamily: "'JetBrains Mono', monospace", fontSize: 11,
+          letterSpacing: 1.5, color: 'rgba(60,50,40,0.55)',
+        }}>
+          <span>⌘ Drag bg to pan</span>
+          <span>⌘ Pinch / ⌃ Scroll to zoom</span>
+        </div>
+      </div>
+    );
+  }
+
+  function App() {
+    return (
+      <DesignCanvas>
+        <Header />
+        <DCSection title="Foundations" subtitle="Type scale, palette, rhythm. The three ingredients.">
+          <DCArtboard label="00 · Foundations" width={920}>
+            <FoundationsArtboard />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection title="Components" subtitle="Buttons, tags, pricing. The everyday surfaces.">
+          <DCArtboard label="01 · Buttons" width={540}>
+            <ButtonsArtboard />
+          </DCArtboard>
+          <DCArtboard label="02 · Tags & badges" width={540}>
+            <TagsArtboard />
+          </DCArtboard>
+          <DCArtboard label="03 · Pricing" width={980}>
+            <PricingArtboard />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection title="Compositions" subtitle="How the atoms come together in real surfaces.">
+          <DCArtboard label="04 · Cards" width={780}>
+            <CardsArtboard />
+          </DCArtboard>
+          <DCArtboard label="05 · Navigation" width={900} height={1080}>
+            <NavArtboard />
+          </DCArtboard>
+        </DCSection>
+
+        <div style={{ height: 60 }} />
+      </DesignCanvas>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

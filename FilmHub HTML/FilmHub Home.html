@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>FilmHub — Showing Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0A0908; color: #EDE6D6; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; overflow-x: hidden; }
+  button { font-family: inherit; }
+  *::selection { background: #E89547; color: #0A0908; }
+  /* hide horizontal scrollbar on rows */
+  div::-webkit-scrollbar { display: none; }
+  input::placeholder { color: #6B6558; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>
+  // Tweakable defaults
+  window.TWEAKS = /*EDITMODE-BEGIN*/{
+    "heroIndex": 0,
+    "showEditorialRow": true
+  }/*EDITMODE-END*/;
+</script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="home.jsx"></script>
+<script type="text/babel">
+  function TweaksPanel({ open, state, onChange }) {
+    if (!open) return null;
+    return (
+      <div style={{
+        position: 'fixed', bottom: 24, right: 24, zIndex: 100,
+        background: FH.ink2, border: `1px solid ${FH.ink4}`,
+        padding: 20, width: 260, color: FH.paper,
+        fontFamily: FH.ui, fontSize: 13,
+        boxShadow: '0 16px 48px rgba(0,0,0,0.6)',
+      }}>
+        <div style={{
+          fontFamily: FH.mono, fontSize: 10, letterSpacing: 1.8,
+          color: FH.ember, marginBottom: 14,
+        }}>◆ TWEAKS</div>
+        <div style={{ marginBottom: 18 }}>
+          <div style={{ fontSize: 11, color: FH.paper3, marginBottom: 8, fontFamily: FH.mono, letterSpacing: 1 }}>HERO FILM</div>
+          <div style={{ display: 'grid', gap: 6 }}>
+            {FILMS.hero.map((f, i) => (
+              <div key={i}
+                onClick={() => onChange({ heroIndex: i })}
+                style={{
+                  padding: '8px 12px',
+                  background: state.heroIndex === i ? FH.paper : FH.ink3,
+                  color: state.heroIndex === i ? FH.ink : FH.paper,
+                  cursor: 'pointer', fontSize: 12,
+                  fontFamily: FH.display, fontStyle: 'italic',
+                }}>
+                {f.title.replace('\n', ' ')}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div style={{ fontSize: 11, color: FH.paper3, marginBottom: 8, fontFamily: FH.mono, letterSpacing: 1 }}>EDITORIAL INTRO ROW</div>
+          <div style={{ display: 'flex', gap: 6 }}>
+            {[true, false].map(v => (
+              <div key={String(v)}
+                onClick={() => onChange({ showEditorialRow: v })}
+                style={{
+                  flex: 1, padding: '8px 12px', textAlign: 'center',
+                  background: state.showEditorialRow === v ? FH.paper : FH.ink3,
+                  color: state.showEditorialRow === v ? FH.ink : FH.paper,
+                  cursor: 'pointer', fontSize: 12,
+                }}>{v ? 'On' : 'Off'}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function EditorialIntro() {
+    return (
+      <div style={{
+        padding: '72px 48px 24px', display: 'grid',
+        gridTemplateColumns: '1fr 2fr', gap: 64, alignItems: 'start',
+      }}>
+        <div>
+          <div style={{
+            fontFamily: FH.mono, fontSize: 10, letterSpacing: 2,
+            textTransform: 'uppercase', color: FH.paper4, marginBottom: 14,
+          }}>
+            <span style={{ color: FH.ember }}>◆</span> April 19, 2026 · Weekend Edition
+          </div>
+          <div style={{
+            fontFamily: FH.display, fontSize: 40, fontWeight: 400,
+            letterSpacing: -1, lineHeight: 1, color: FH.paper,
+          }}>
+            A letter from<br/><span style={{ fontStyle: 'italic' }}>the programmers.</span>
+          </div>
+        </div>
+        <div style={{
+          fontFamily: FH.display, fontSize: 19, lineHeight: 1.55,
+          color: FH.paper2, maxWidth: 680, paddingTop: 8,
+        }}>
+          This week we are thinking about <em>slowness</em> — not as absence, but as attention.
+          Four of the five features in today's selection run under ninety minutes. They do not rush you.
+          They ask you to watch the way a gardener watches weather. We think that's worth a Saturday.
+          <div style={{
+            marginTop: 20, fontFamily: FH.ui, fontSize: 13, color: FH.paper3,
+            fontStyle: 'normal', letterSpacing: 0.3,
+          }}>— Ana, Theo & Naledi</div>
+        </div>
+      </div>
+    );
+  }
+
+  function App() {
+    const [state, setState] = React.useState(() => ({ ...window.TWEAKS }));
+    const [tweaksOpen, setTweaksOpen] = React.useState(false);
+
+    // Edit mode plumbing
+    React.useEffect(() => {
+      const onMsg = (e) => {
+        const d = e.data || {};
+        if (d.type === '__activate_edit_mode') setTweaksOpen(true);
+        if (d.type === '__deactivate_edit_mode') setTweaksOpen(false);
+      };
+      window.addEventListener('message', onMsg);
+      window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+      return () => window.removeEventListener('message', onMsg);
+    }, []);
+
+    const updateState = (patch) => {
+      setState(s => ({ ...s, ...patch }));
+      window.parent.postMessage({ type: '__edit_mode_set_keys', edits: patch }, '*');
+    };
+
+    const heroFilm = FILMS.hero[state.heroIndex % FILMS.hero.length];
+    const navHero = (dir) => {
+      const next = (state.heroIndex + dir + FILMS.hero.length) % FILMS.hero.length;
+      updateState({ heroIndex: next });
+    };
+
+    return (
+      <>
+        <StickyNav />
+        <Hero
+          film={heroFilm}
+          index={state.heroIndex}
+          total={FILMS.hero.length}
+          onNav={navHero}
+        />
+        {state.showEditorialRow && <EditorialIntro />}
+        <FilmRow
+          subtitle="Most-watched this week"
+          title="Trending Now"
+          films={FILMS.trending}
+          accent
+        />
+        <FilmRow
+          subtitle="Under 25 minutes"
+          title="New Shorts"
+          films={FILMS.shorts}
+        />
+        <FilmRow
+          subtitle="From our programmers"
+          title="Staff Picks"
+          films={FILMS.staff}
+          accent
+        />
+        <FilmRow
+          subtitle="No membership required"
+          title="Free with Ads"
+          films={FILMS.ads}
+        />
+        <FilmRow
+          subtitle="From the festival circuit"
+          title="Award Winners"
+          films={FILMS.awards}
+          accent
+        />
+        <Footer />
+        <TweaksPanel open={tweaksOpen} state={state} onChange={updateState} />
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
